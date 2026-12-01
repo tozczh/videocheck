@@ -33,7 +33,7 @@ jobs:
           ls -la work
           T2=$(date +%s)
           cd work
-          ffmpeg -y -v error -i master.mp4 -i dub.m4a -map 0:v:0 -map 1:a:0 -c copy out.mp4
+          ffmpeg -y -v error -i master.mp4 -i dub.m4a -map 0:v:0 -map 1:a:0 -c copy -shortest out.mp4
           T3=$(date +%s)
           DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 out.mp4)
           SIZE=$(stat -c %s out.mp4)
